@@ -6,12 +6,16 @@ namespace TP_MODUL6_103022400056
     {
         static void Main(string[] args)
         {
-            
-            SayaMusicTrack track1 = new SayaMusicTrack("XXL");
-            track1.PrintTrackDetails();
+            Console.WriteLine("=== PENGUJIAN EXCEPTION (OVERFLOW) ===");
+            SayaMusicTrack track2 = new SayaMusicTrack("XXL");
 
-            track1.IncreasePlayCount(86715337);
-            track1.PrintTrackDetails();
+
+            for (int i = 0; i < 250; i++)
+            {
+                track2.IncreasePlayCount(10000000);
+            }
+
+            track2.PrintTrackDetails();
         }
     }
 }

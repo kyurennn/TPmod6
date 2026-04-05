@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics; 
 
 namespace TP_MODUL6_103022400056
 {
@@ -10,17 +11,30 @@ namespace TP_MODUL6_103022400056
 
         public SayaMusicTrack(string title)
         {
-            this.title = title;
+            Debug.Assert(title != null, "Judul track tidak boleh null");
+            Debug.Assert(title.Length <= 100, "Judul track maksimal 100 karakter");
 
+            this.title = title;
             Random rnd = new Random();
             this.id = rnd.Next(10000, 100000);
-
             this.playCount = 0;
         }
 
         public void IncreasePlayCount(int count)
         {
-            this.playCount += count;
+            Debug.Assert(count <= 10000000, "Input penambahan maksimal 10.000.000");
+
+            try
+            {
+                checked
+                {
+                    this.playCount += count;
+                }
+            }
+            catch (OverflowException ex)
+            {
+                Console.WriteLine($"[ERROR] Penambahan gagal karena Integer Overflow: {ex.Message}");
+            }
         }
 
         public void PrintTrackDetails()
